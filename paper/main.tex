@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\relint}{relint}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[One level of exposed sets decides finite convexification]{One level of exposed sets decides finite
+convexification}
+\author{Yitzchak Shmalo}
+\date{27 November 2026}
+\hypersetup{pdftitle={One level of exposed sets decides finite convexification},pdfauthor={Yitzchak Shmalo}}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{52A20, 52A40}
+\keywords{Minkowski sum, convexification, exposed face, covering radius}
+
+\begin{abstract}
+Let $A\subset\mathbb{R}^n$ be compact and let $K\subset\mathbb{R}^n$ be compact and convex with $\dim K\ge1$. Meyer
+showed that $A+\lambda K$ is convex for some finite $\lambda$ if and only if, at every level $j=1,\dots,n-1$ of the
+iterated exposed sets, the covering radii of $A_u$ by the centred faces $K_u-g(K_u)$ are uniformly bounded, and asked
+whether the first level suffices; he proved that it does when $K$ and $\conv A$ are polytopes. We show that the first
+level suffices in general: a uniform bound $M$ on the covering radii of the exposed sets $A_u$ by the difference bodies
+$K_u-K_u$ passes, with the same $M$, to every level. As a consequence $A+\lambda K$ is convex for every
+$\lambda\ge\max\{R_0,(m+1)\,n!\,M\}$, where $m=\dim K$ and $R_0$ is the covering radius of $A$ by $K-g(K)$. When $K$
+and all its iterated exposed faces are centrally symmetric, the least such $\lambda$ is exactly the larger of $R_0$ and
+the first-level radius, and an example with a triangle shows that this formula fails without symmetry.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a nonempty compact set $A\subset\mathbb{R}^n$ and a nonempty compact convex set $K\subset\mathbb{R}^n$, Meyer~\cite{Me}
+studies
+\[
+  c_K(A)=\inf\{\lambda>0:\ A+\lambda K\text{ is convex}\}.
+\]
+If $A+rK$ is convex then so is $A+\lambda K=(A+rK)+(\lambda-r)K$ for every $\lambda\ge r$. For $K=\conv A$ the quantity
+is Schneider's non-convexity index~\cite{Sch75}, and Meyer quantified this index for Minkowski sums of compact
+sets in~\cite{Me25}. The convexifying effect of Minkowski summation is classical: by the Shapley--Folkman--Starr
+theorem~\cite{Starr} and the work of Emerson and Greenleaf~\cite{EG} the Minkowski averages of a compact set approach
+its convex hull in the Hausdorff distance. Rates have been obtained for several measures of non-convexity,
+see~\cite{Cassels,DF} and the survey~\cite{FMMZ}. Meyer proved the Dyn--Farkhi conjecture, the subadditivity of the
+squared Hausdorff distance to the convex hull, in the plane~\cite{MeDF}, and van Hintum~\cite{vH} determined the
+threshold for convexification in the Hausdorff distance. For exposed faces and
+support functions we follow~\cite{SchBook}. Throughout $n\ge2$.
+
+For $u\in S^{n-1}$ and a compact set $S$ write $S_u=\{x\in S:\ \langle x,u\rangle=h_S(u)\}$, where $h_S$ is the
+support function. For $1\le j\le n-1$ let $O_j$ be the set of $j$-tuples $\mathbf{u}=(u_1,\dots,u_j)$ of pairwise
+orthogonal unit vectors, and define the iterated exposed sets by $S_{(u_1,\dots,u_j)}=(S_{(u_1,\dots,u_{j-1})})_{u_j}$.
+For a nonempty compact convex set $G$ let $g(G)$ be its centroid in $\aff G$ and let $G^*=G-g(G)$ be its centred copy. For a compact set $B$ and
+a compact convex set $H$ containing $0$ put
+\[
+  \rho_H(B)=\inf\{r\ge0:\ \conv B\subset B+rH\},
+\]
+with $\inf\emptyset=\infty$. When $0\in\relint H$ this is the $H$-covering radius of~\cite{Me}. A finite infimum is
+attained, since $B+rH$ is compact and increases with $r$.
+
+Meyer proved~\cite[Theorem~1.2]{Me} that, when $\dim K\ge1$,
+\begin{equation}\label{eq:meyer}
+  c_K(A)<\infty\iff \sup_{\mathbf{u}\in O_j}\rho_{K_{\mathbf u}^*}(A_{\mathbf u})<\infty\quad\text{for all }1\le j\le n-1,
+\end{equation}
+and asked whether the condition for $j=1$ alone suffices~\cite[after Theorem~1.2]{Me}. He showed that it does when $K$
+and $\conv A$ are polytopes~\cite[Theorem~1.3]{Me}, and that the supremum cannot be replaced by pointwise
+finiteness~\cite[Proposition~2.3]{Me}. The following theorem answers the question.
+
+\begin{theorem}\label{thm:main}
+Let $A\subset\mathbb{R}^n$ be nonempty and compact and let $K\subset\mathbb{R}^n$ be compact and convex with
+$\dim K\ge1$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $c_K(A)<\infty$.
+\item[(ii)] $R_1:=\sup_{u\in S^{n-1}}\rho_{K_u^*}(A_u)<\infty$.
+\item[(iii)] $M:=\sup_{u\in S^{n-1}}\rho_{K_u-K_u}(A_u)<\infty$.
+\end{enumerate}
+Moreover, if $M<\infty$ then for every $1\le j\le n-1$ and every $\mathbf u\in O_j$,
+\begin{equation}\label{eq:alllevels}
+  \conv A_{\mathbf u}\subset A_{\mathbf u}+M\,(K_{\mathbf u}-K_{\mathbf u}),\qquad
+  \rho_{K_{\mathbf u}^*}(A_{\mathbf u})\le(1+\dim K_{\mathbf u})\,M.
+\end{equation}
+\end{theorem}
+
+The same holds with $K_u^*$ in condition (ii) replaced by $K_u-p_u$ for any choice of points $p_u\in K_u$, since
+$K_u-p_u\subset K_u-K_u$, and $c_K(A)<\infty$ gives $\conv A_u\subset A_u+s(K_u-p_u)$ for $s>c_K(A)$ (see the proof
+in Section~\ref{sec:main}).
+
+The proof gives an explicit scale. Let $R_0=\rho_{K^*}(A)$ and $m=\dim K$.
+
+\begin{theorem}\label{thm:scale}
+Under the hypotheses of Theorem~\ref{thm:main}, if $M<\infty$ then $R_0<\infty$ and
+\[
+  c_K(A)\le\max\{R_0,\ (m+1)\,n!\,M\}.
+\]
+\end{theorem}
+
+Neither term can be dropped: for the unit sphere and the unit ball $M=0$ and $c_K(A)=R_0=1$, and
+Example~\ref{ex:box} has $R_0$ arbitrarily small with $c_K(A)=1$. For a class of convexifiers that contains all
+zonotopes and all centrally symmetric planar convex bodies the threshold can be computed exactly.
+
+\begin{theorem}\label{thm:sym}
+Let $A$ and $K$ be as in Theorem~\ref{thm:main}, and suppose that $K$ and each of its iterated exposed faces
+$K_{\mathbf u}$ with $\mathbf u\in O_j$ and $1\le j\le n-1$ are centrally symmetric. Then
+\[
+  c_K(A)=\max\{R_0,R_1\},
+\]
+including the case where both sides are infinite.
+\end{theorem}
+
+Example~\ref{ex:triangle} shows that Theorem~\ref{thm:sym} fails for a triangle: there $R_0\le1$, $R_1=1$ and
+$c_K(A)$ is $1+e$ for a parameter $0<e\le1/3$.
+
+The proof of Theorem~\ref{thm:main} rests on one observation. A point $z$ of an iterated face $(C_u)_v$ of the convex
+set $C=\conv A$ need not lie in any exposed face of $C$, and the faces $C_{u+tv}$ need not come close to $z$
+(Remark~\ref{rem:tilt}). Maximizing $\langle u,x\rangle+t(\langle v,x\rangle-\tfrac12|x-z|^2)$ over $C$ produces a point
+$x_t\to z$ that lies in the exposed face $C_{w_t}$ with $w_t=u+t(v+z-x_t)$, and the first-level covering at $w_t$
+passes to the limit.
+
+\section{Preliminaries}
+
+For $\mathbf u\in O_j$ and a nonempty compact set $A$ with $C=\conv A$,
+\begin{equation}\label{eq:faces}
+  \conv(A_{\mathbf u})=C_{\mathbf u},\qquad A_{\mathbf u}=A\cap C_{\mathbf u},
+\end{equation}
+see~\cite[equation~(2)]{Me}: a convex combination of points of $A$ maximizes a linear functional only if every point with
+positive weight does. Exposed sets are unchanged when $u$ is replaced by a positive multiple, and we use this without
+comment.
+
+\begin{lemma}\label{lem:centroid}
+Let $G$ be a nonempty compact convex set with $d=\dim G$. Then $-G^*\subset dG^*$, and hence $G-G\subset(d+1)G^*$.
+\end{lemma}
+
+The first inclusion is classical (see~\cite[Lemma~1.11.4]{BFR}) and is used in the proof of~\cite[Lemma~3.2]{Me}; we
+include a short proof.
+
+\begin{proof}[Proof of Lemma~\ref{lem:centroid}]
+If $d=0$ both sides are $\{0\}$. Let $d\ge1$, let $\varphi$ be an affine function on $\aff G$, not constant on $G$,
+normalized so that $\min_G\varphi=0$ and $\max_G\varphi=1$, and let $q\in G$ with $\varphi(q)=1$. For $0\le h\le1$ the
+map $x\mapsto q+(1-h)(x-q)$ sends $G$ into $G\cap\{\varphi\ge h\}$, because $\varphi(q+(1-h)(x-q))=1-(1-h)(1-\varphi(x))\ge
+h$. Hence the $d$-dimensional volume of $G\cap\{\varphi\ge h\}$ is at least $(1-h)^d$ times that of $G$, and
+\[
+  \varphi(g(G))=\int_0^1\frac{|G\cap\{\varphi\ge h\}|}{|G|}\,dh\ \ge\ \int_0^1(1-h)^d\,dh=\frac1{d+1}.
+\]
+Applying this to $1-\varphi$ gives $\varphi(g(G))\le d/(d+1)$. In terms of support functions in $\aff G-g(G)$ this says
+$h_{G^*}(-w)\le d\,h_{G^*}(w)$ for every $w$, which is $-G^*\subset dG^*$. Then
+$G-G=G^*-G^*\subset G^*+dG^*=(d+1)G^*$ by convexity.
+\end{proof}
+
+\begin{lemma}\label{lem:approx}
+Let $C\subset\mathbb{R}^n$ be compact and convex, let $u,v$ be orthogonal unit vectors and let $z\in(C_u)_v$. For $t>0$
+let $x_t$ be the maximizer over $C$ of
+\[
+  \Phi_t(x)=\langle u,x\rangle+t\Bigl(\langle v,x\rangle-\tfrac12|x-z|^2\Bigr).
+\]
+Then $x_t\to z$ as $t\to0$, and $x_t\in C_{w_t}$ for $w_t=u+t(v+z-x_t)$.
+\end{lemma}
+
+\begin{proof}
+The function $\Phi_t$ is strictly concave, so $x_t$ exists and is unique. Write $f(x)=\langle v,x\rangle-\frac12|x-z|^2$.
+From $\Phi_t(x_t)\ge\Phi_t(z)$ and $\langle u,z\rangle=h_C(u)$,
+\[
+  0\le h_C(u)-\langle u,x_t\rangle\le t\bigl(f(x_t)-f(z)\bigr).
+\]
+The right side tends to $0$, so every cluster point $x^*$ of $x_t$ lies in $C_u$, and the same inequality gives
+$f(x^*)\ge f(z)=\langle v,z\rangle$. Since $z$ maximizes $\langle v,\cdot\rangle$ on $C_u$, we have
+$\langle v,x^*\rangle\le\langle v,z\rangle$, and therefore $\frac12|x^*-z|^2\le\langle v,x^*-z\rangle\le0$. Thus
+$x^*=z$, and by compactness $x_t\to z$.
+
+At a maximizer of a differentiable function over a convex set, the derivative in the direction of every other point of
+the set is nonpositive: $\langle\nabla\Phi_t(x_t),y-x_t\rangle\le0$ for $y\in C$. Since $\nabla\Phi_t(x_t)=w_t$, this
+says $x_t\in C_{w_t}$.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+Let $D\subset\mathbb{R}^n$ be compact, let $u,v$ be orthogonal unit vectors, and let $w_t=u+t(v+e_t)$ with $t\to0$ and
+$e_t\to0$. If $d_t\in D_{w_t}$ and $d_t\to d$, then $d\in(D_u)_v$.
+\end{lemma}
+
+\begin{proof}
+Since $w_t\to u$, the limit of the inequalities $\langle w_t,d_t\rangle\ge\langle w_t,b\rangle$ for every $b\in D$ gives $d\in D_u$. For $b\in D_u$
+we have $\langle u,b-d_t\rangle\ge0$, so
+\[
+  t\langle v+e_t,d_t-b\rangle\ \ge\ \langle u,b-d_t\rangle\ \ge\ 0 .
+\]
+Dividing by $t$ and letting $t\to0$ gives $\langle v,d\rangle\ge\langle v,b\rangle$. Hence $d\in(D_u)_v$.
+\end{proof}
+
+\begin{proposition}\label{prop:propagate}
+Let $A$ be nonempty and compact, $K$ compact and convex, and suppose $\conv A_u\subset A_u+M(K_u-K_u)$ for every
+$u\in S^{n-1}$, with $M<\infty$. Then $\conv A_{\mathbf u}\subset A_{\mathbf u}+M(K_{\mathbf u}-K_{\mathbf u})$ for
+every $\mathbf u\in O_j$ and every $1\le j\le n-1$.
+\end{proposition}
+
+\begin{proof}
+First let $j=2$ and $\mathbf u=(u,v)$. Put $C=\conv A$ and let $z\in C_{(u,v)}$, which is $\conv A_{(u,v)}$
+by~\eqref{eq:faces}. Let $x_t$ and $w_t$ be as in Lemma~\ref{lem:approx}. By~\eqref{eq:faces} and the hypothesis at
+$w_t/|w_t|$,
+\[
+  x_t\in C_{w_t}=\conv A_{w_t}\subset A_{w_t}+M(K_{w_t}-K_{w_t}),
+\]
+so $x_t=a_t+M(p_t-q_t)$ with $a_t\in A_{w_t}$ and $p_t,q_t\in K_{w_t}$. Pass to a subsequence along which $a_t$, $p_t$,
+$q_t$ converge to $a$, $p$, $q$. Lemma~\ref{lem:upper}, with $e_t=z-x_t\to0$, applied to $D=A$ and to $D=K$, gives
+$a\in A_{(u,v)}$ and $p,q\in K_{(u,v)}$, and $z=a+M(p-q)$.
+
+Now suppose the statement holds at level $j\ge2$ and let $\mathbf u=(u_1,\dots,u_{j+1})\in O_{j+1}$. Put
+$A'=A_{(u_1,\dots,u_{j-1})}$ and $K'=K_{(u_1,\dots,u_{j-1})}$. Both lie in translates of
+the orthogonal complement $L=\{u_1,\dots,u_{j-1}\}^\perp$. For a unit vector $w\in L$ the tuple $(u_1,\dots,u_{j-1},w)$ is in $O_j$, so the
+hypothesis at level $j$ says $\conv A'_w\subset A'_w+M(K'_w-K'_w)$ for all unit $w\in L$. Apply the case $j=2$ inside
+$L$ to $A'$, $K'$ and the orthogonal unit vectors $u_j,u_{j+1}\in L$: the vector $w_t$ of Lemma~\ref{lem:approx} lies in
+$L$, because $z$ and $x_t$ both lie in $\conv A'$, which is contained in a translate of $L$. This gives the statement
+at level $j+1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{(ii) implies (iii).} $g(K_u)\in K_u$, so $K_u^*\subset K_u-K_u$ and $\rho_{K_u-K_u}(A_u)\le\rho_{K_u^*}(A_u)$.
+
+\emph{(iii) implies (i).} The first inclusion in~\eqref{eq:alllevels} is Proposition~\ref{prop:propagate}; at level $1$ it
+holds because a finite infimum is attained. By Lemma~\ref{lem:centroid},
+$K_{\mathbf u}-K_{\mathbf u}\subset(1+\dim K_{\mathbf u})K_{\mathbf u}^*$, which gives the second. Hence the right side
+of~\eqref{eq:meyer} holds with the bound $nM$ at every level, and $c_K(A)<\infty$
+by~\cite[Theorem~1.2]{Me}.
+
+\emph{(i) implies (ii).} This is the case $j=1$ of the forward direction of~\cite[Theorem~1.2]{Me}. Directly: if
+$s>c_K(A)$ then $A+sK=C+sK$ with $C=\conv A$, and exposing in the direction $u$ gives $A_u+sK_u=C_u+sK_u$. For any
+$p\in K_u$ this yields $C_u+sp\subset A_u+sK_u$, that is, $C_u\subset A_u+s(K_u-p)$. With $p=g(K_u)$ we get
+$\rho_{K_u^*}(A_u)\le s$ for every $u$.
+\end{proof}
+
+\section{The threshold}
+
+The next lemma is the step in the proof of~\cite[Lemma~3.3]{Me} that fills the region between $C$ and $C+sK$, written
+for a general and for a symmetric convexifier.
+
+\begin{lemma}\label{lem:shell}
+Let $V$ be a linear subspace, $K\subset V$ compact and convex with $g(K)=0$ and $d=\dim K$, and let $A$ be a nonempty
+compact subset of a translate of $V$, with $C=\conv A$. Let $s\ge0$ and suppose that $C\subset A+sK$. Suppose further
+that one of the following holds for every unit vector $u\in V$:
+\begin{enumerate}
+\item[(a)] $A_u+hK_u$ is convex for $h=s/(d+1)$, and hence for every $h\ge s/(d+1)$;
+\item[(b)] $K$ and $K_u$ are centrally symmetric and $A_u+sK_u$ is convex.
+\end{enumerate}
+Then $A+sK=C+sK$, so $A+sK$ is convex.
+\end{lemma}
+
+\begin{proof}
+Let $x\in(C+sK)\setminus C$ and let $b$ be the least number in $[0,s]$ with $x\in C+bK$; it exists by compactness and
+$b>0$. For $b_i\uparrow b$ the point $x$ is strictly separated from the compact convex set $C+b_iK$ by a unit vector
+$u_i\in V$; for a limit $u$ of the $u_i$, continuity of support functions gives $\langle u,x\rangle\ge
+h_C(u)+bh_K(u)$, hence equality. So $x=c+bk$ with $c\in C_u$ and $k\in G:=K_u$.
+
+In case (a) let $p\in G$ and $h=b+(s-b)/(d+1)$, so that $b\le h\le s$ and $h\ge s/(d+1)$; then $A_u+hG$ is convex,
+hence equal to $\conv(A_u+hG)=C_u+hG$ by~\eqref{eq:faces}. Since $bk+(h-b)p\in hG$, we can write $c+bk+(h-b)p=a+hq$ with
+$a\in A_u$ and $q\in G$. Then
+\[
+  x=a+bq+(h-b)(q-p),
+\]
+and $q-p\in G-G\subset K-K\subset(d+1)K$ by Lemma~\ref{lem:centroid}. Hence $x\in a+bK+(s-b)K=a+sK$.
+
+In case (b) let $p=g(G)$, the centre of $G$. For $q\in G$ we have $2p-q\in G\subset K$, so $q-2p\in K$ by the symmetry
+of $K$ about $0$, and $q-p\in K$ as the midpoint of $q$ and $q-2p$. As before $c+bk+(s-b)p=a+sq$ with $a\in A_u$,
+$q\in G$, and $x=a+bq+(s-b)(q-p)\in a+sK$.
+
+Thus $C+sK\subset A+sK$, the points of $C$ being covered by hypothesis. The reverse inclusion is clear.
+\end{proof}
+
+If $c_G(B)<\infty$ then $B+c_G(B)G$ is convex, as the Hausdorff limit of the convex sets $B+\lambda G$,
+$\lambda\downarrow c_G(B)$. So hypothesis (a) holds as soon as $c_{K_u}(A_u)\le s/(d+1)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:scale}]
+By Theorem~\ref{thm:main}, $c_K(A)<\infty$, and $R_0\le c_K(A)$ by the proof that (i) implies (ii), applied to $K$
+itself. For $1\le j\le n-1$ let $\kappa_j=\sup_{\mathbf u\in O_j}c_{K_{\mathbf u}}(A_{\mathbf u})$. The sets
+$A_{\mathbf u}$ and $K_{\mathbf u}$ lie in translates of $\{u_1,\dots,u_j\}^\perp$, so $\dim K_{\mathbf u}\le n-j$.
+
+If $K_{\mathbf u}$ is a point, the bound $\rho_{K_{\mathbf u}^*}(A_{\mathbf u})<\infty$ from~\eqref{eq:alllevels}
+forces $A_{\mathbf u}$ to be convex, and $c_{K_{\mathbf u}}(A_{\mathbf u})=0$. For $j=n-1$ the remaining case is a
+segment $K_{\mathbf u}$ of length $\ell>0$ and a compact set $A_{\mathbf u}$ on a parallel line. If $\gamma$ is the
+largest gap of $A_{\mathbf u}$, then $c_{K_{\mathbf u}}(A_{\mathbf u})=\gamma/\ell$ while
+$\rho_{K_{\mathbf u}-K_{\mathbf u}}(A_{\mathbf u})=\gamma/(2\ell)\le M$. Hence $\kappa_{n-1}\le2M$.
+
+For $j<n-1$ and $\dim K_{\mathbf u}\ge1$, translate $A_{\mathbf u}$ and $K_{\mathbf u}^*$ into
+$V=\{u_1,\dots,u_j\}^\perp$; the exposed sets in a unit direction $w\in V$ are those of level $j+1$. Lemma~\ref{lem:shell}(a)
+with $s=\max\{(n-j+1)M,(n-j+1)\kappa_{j+1}\}$ applies: $C\subset A+sK$ by~\eqref{eq:alllevels}, and
+$c_{K_{(\mathbf u,w)}}(A_{(\mathbf u,w)})\le \kappa_{j+1}\le s/(\dim K_{\mathbf u}+1)$. Therefore
+$\kappa_j\le(n-j+1)\max\{M,\kappa_{j+1}\}$, and induction downwards from $\kappa_{n-1}\le2M$ gives $\kappa_j\le(n-j+1)!\,M$. At the root,
+Lemma~\ref{lem:shell}(a) with $V=\mathbb{R}^n$, the set $K^*$ and $s=\max\{R_0,(m+1)\kappa_1\}$ gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym}]
+By~\cite[Lemma~4.1]{Me}, or the proof that (i) implies (ii), both $R_0$ and $R_1$ are at most $c_K(A)$, which
+settles the case $\max\{R_0,R_1\}=\infty$. Suppose it is finite. For a centrally symmetric $G$ we have
+$G^*=\frac12(G-G)$, so $M=R_1/2$, and Proposition~\ref{prop:propagate} gives
+$\rho_{K_{\mathbf u}^*}(A_{\mathbf u})=2\rho_{K_{\mathbf u}-K_{\mathbf u}}(A_{\mathbf u})\le R_1$ at every level.
+
+We show $c_{K_{\mathbf u}}(A_{\mathbf u})\le R_1$ for all $\mathbf u\in O_j$ by downward induction on $j$. If
+$K_{\mathbf u}$ is a point, $A_{\mathbf u}$ is convex. If $j=n-1$ and $K_{\mathbf u}$ is a segment of length $\ell$,
+then $c_{K_{\mathbf u}}(A_{\mathbf u})=\gamma/\ell=\rho_{K_{\mathbf u}^*}(A_{\mathbf u})\le R_1$. For $j<n-1$ apply
+Lemma~\ref{lem:shell}(b) with $s=R_1$ to $A_{\mathbf u}$ and $K^*_{\mathbf u}$ in $\{u_1,\dots,u_j\}^\perp$: the covering
+holds by the bound just proved, the faces are symmetric by hypothesis, and the exposed sums are convex by induction.
+Finally Lemma~\ref{lem:shell}(b) at the root with $s=\max\{R_0,R_1\}$ gives $c_K(A)\le\max\{R_0,R_1\}$.
+\end{proof}
+
+\section{Examples}
+
+\begin{example}\label{ex:box}
+Let $K=[-1,1]^2$, let $0<\varepsilon\le1$, and let $A=([-1,1]\times[-1,-\varepsilon])\cup\{(-1,0),(1,0)\}$, so that
+$C=\conv A=[-1,1]\times[-1,0]$. Every point of $C\setminus A$ lies within vertical distance $\varepsilon$ of
+$[-1,1]\times\{-\varepsilon\}$, and $(0,0)$ is at distance $\varepsilon$ in the norm of $K$ from $A$, so $R_0=\varepsilon$.
+In the direction $(0,1)$ the exposed set of $A$ is the two points $(\pm1,0)$, and $K_{(0,1)}$ is the segment
+$[-1,1]\times\{1\}$, so the covering radius there is $1$. In the directions $(\pm1,0)$ the exposed sets are a segment
+with one gap of length $\varepsilon$, against a face of length $2$, giving $\varepsilon/2$; every other direction exposes
+a single point or the bottom edge $[-1,1]\times\{-1\}$, both contained in $A$. Hence $R_1=1$. By Theorem~\ref{thm:sym}, $c_K(A)=1$ for every
+$\varepsilon$.
+\end{example}
+
+\begin{example}\label{ex:triangle}
+Let $K=\conv\{(0,0),(1,0),(0,1)\}$, let $0<e\le1/3$, and let
+\[
+  A=([0,1]\times[e,1])\cup(\{1\}\times[0,1])\cup\{(0,0)\},\qquad C=\conv A=[0,1]^2 .
+\]
+In the direction $(0,-1)$ the exposed set of $A$ is $\{(0,0),(1,0)\}$, with gap $1$, and $K_{(0,-1)}$ has length $1$;
+in the direction $(-1,0)$ the gap is $e$; in the directions $(0,1)$ and $(1,0)$ the exposed sets of $A$ are segments;
+every other direction exposes a vertex of $C$, which belongs to $A$. Hence $R_1=1$. A point $(x,y)$ of $C\setminus A$
+has $0\le x<1$, $(x,y)\ne(0,0)$ and $0\le y<e$, and $(x,y)-(x,e)=(0,y-e)$ lies in $3(e-y)K^*$ because $g(K)=(\frac13,\frac13)$. So
+$R_0\le3e\le1$ and $\max\{R_0,R_1\}=1$.
+
+On the other hand $c_K(A)=1+e$. The set $C+sK$ is the pentagon with vertices $(0,0)$, $(1+s,0)$, $(1+s,1)$, $(1,1+s)$,
+$(0,1+s)$. At a height $y\ge e$ the band $[0,1]\times[e,1]$ plus $sK$ already fills its horizontal section. At a height
+$0\le y<e$ only $(0,0)+sK$ and $\{1\}\times[0,1]+sK$ meet the section, in $[0,s-y]$ and $[1,1+s]$, and these cover
+$[0,1+s]$ for every such $y$ exactly when $s\ge1+e$. At $e=1/3$ the ratio of the threshold to $\max\{R_0,R_1\}$ is
+$4/3$. Theorem~\ref{thm:scale} is consistent with this: here $M=1/2$ and $(m+1)\,n!\,M=3$.
+\end{example}
+
+\begin{remark}\label{rem:tilt}
+The penalty in Lemma~\ref{lem:approx} cannot be replaced by the straight tilt $u+tv$. In $\mathbb{R}^3$ let $C$ be the
+convex hull of the rectangle $[-1,1]\times[-1,0]\times\{0\}$ and the two arcs $\{(\sigma,s,-a_\sigma s^2):0\le s\le1\}$,
+$\sigma=\pm1$, with $a_{-1}\ne a_{1}$ positive. Then $C_{(e_3,e_2)}=[-1,1]\times\{0\}\times\{0\}$. For small $t>0$ the
+functional $(0,t,1)$ is maximized on $C$ only at the point $s=t/(2a_\sigma)$ of the less curved arc, which converges to
+an endpoint of this segment, so no other point of the segment is a limit of the faces $C_{e_3+te_2}$. With the
+direction $(bt^2,t,1)$, $b=(1/a_{-1}-1/a_1)/8$, the two arc maxima tie, both exceed the maximum $|b|t^2$ on the
+rectangle, and the exposed face is a segment that converges to all of $C_{(e_3,e_2)}$.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+No data were generated or analysed in this work. A Python script that checks, in exact rational arithmetic, the
+convexity thresholds and the values or bounds of $R_0$ in Examples~\ref{ex:box} and~\ref{ex:triangle}, and the tie in
+Remark~\ref{rem:tilt}, is
+\texttt{code/check\_examples.py} in the repository of this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced the proofs and the
+examples, and Claude agents (Anthropic) checked them against~\cite{Me} and wrote the manuscript. The question and the
+level-by-level criterion are due to Meyer~\cite{Me}. The author directed the work and is responsible for the content of
+the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}
+
+{\small
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & First appearance\\ \midrule
+$c_K(A)$ & infimum of $\lambda>0$ with $A+\lambda K$ convex & Section~\ref{sec:intro}\\
+$h_S$, $S_u$ & support function of $S$; exposed set of $S$ in direction $u$ & Section~\ref{sec:intro}\\
+$O_j$, $\mathbf u$ & $j$-tuples of pairwise orthogonal unit vectors; such a tuple & Section~\ref{sec:intro}\\
+$S_{\mathbf u}$ & iterated exposed set along $\mathbf u$ & Section~\ref{sec:intro}\\
+$g(G)$, $G^*$ & centroid of $G$ in $\aff G$; the centred copy $G-g(G)$ & Section~\ref{sec:intro}\\
+$\rho_H(B)$ & least $r\ge0$ with $\conv B\subset B+rH$ & Section~\ref{sec:intro}\\
+$C$ & $\conv A$, for the set $A$ at hand & Section~\ref{sec:intro}\\
+$R_1$, $M$ & first-level radii by $K_u^*$ and by $K_u-K_u$ & Theorem~\ref{thm:main}\\
+$\varphi$ & affine function normalized on $G$ & proof of Lemma~\ref{lem:centroid}\\
+$f$ & $\langle v,x\rangle-\frac12|x-z|^2$ & proof of Lemma~\ref{lem:approx}\\
+$R_0$, $m$ & $\rho_{K^*}(A)$; $\dim K$ & Section~\ref{sec:intro}; Theorem~\ref{thm:scale}\\
+$\Phi_t$, $x_t$, $w_t$ & penalized functional, its maximizer, its gradient at $x_t$ & Lemma~\ref{lem:approx}\\
+$D$ & a compact set, exposed along $w_t$ & Lemma~\ref{lem:upper}\\
+$V$ & a linear subspace containing the convexifier & Lemma~\ref{lem:shell}\\
+$L$ & orthogonal complement of $u_1,\dots,u_{j-1}$ & Proposition~\ref{prop:propagate}\\
+$\kappa_j$ & $\sup_{\mathbf u\in O_j}c_{K_{\mathbf u}}(A_{\mathbf u})$ & proof of Theorem~\ref{thm:scale}\\
+$\gamma$, $\ell$ & largest gap of a set on a line; length of a segment & proof of Theorem~\ref{thm:scale}\\ \bottomrule
+\end{tabular}}
+
+\medskip
+No constant changes meaning from line to line. Inside a single proof the letters $a,b,p,q$ denote points of $A$ or
+of $K$, and $\sigma=\pm1$ labels the two arcs of Remark~\ref{rem:tilt}.
+
+\begin{thebibliography}{99}
+\bibitem{Me} M.~Meyer, \emph{Finite convexification by Minkowski summation}, preprint, 2026, \arxiv{2610.26744v1}.
+\bibitem{Sch75} R.~Schneider, \emph{A measure of convexity for compact sets}, Pacific J. Math. \textbf{58} (1975),
+no.~2, 617--625, \url{https://doi.org/10.2140/pjm.1975.58.617}.
+\bibitem{BFR} K.~J.~B\"or\"oczky, A.~Figalli and J.~P.~G.~Ramos, \emph{Isoperimetric inequalities, Brunn--Minkowski
+theory and Minkowski-type Monge--Amp\`ere equations on the sphere}, Zurich Lectures in Advanced Mathematics, EMS Press,
+Berlin, 2026.
+\bibitem{Cassels} J.~W.~S.~Cassels, \emph{Measures of the non-convexity of sets and the Shapley--Folkman--Starr
+theorem}, Math. Proc. Cambridge Philos. Soc. \textbf{78} (1975), no.~3, 433--436,
+\url{https://doi.org/10.1017/S0305004100051884}.
+\bibitem{DF} N.~Dyn and E.~Farkhi, \emph{Set-valued approximations with Minkowski averages---convergence and
+convexification rates}, Numer. Funct. Anal. Optim. \textbf{25} (2004), no.~3--4, 363--377, \url{https://doi.org/10.1081/NFA-120039682}.
+\bibitem{EG} W.~R.~Emerson and F.~P.~Greenleaf, \emph{Asymptotic behavior of products $C^p=C+\cdots+C$ in locally
+compact abelian groups}, Trans. Amer. Math. Soc. \textbf{145} (1969), 171--204, \url{https://doi.org/10.1090/S0002-9947-1969-0249535-2}.
+\bibitem{FMMZ} M.~Fradelizi, M.~Madiman, A.~Marsiglietti and A.~Zvavitch, \emph{The convexification effect of
+Minkowski summation}, EMS Surv. Math. Sci. \textbf{5} (2018), no.~1--2, 1--64, \url{https://doi.org/10.4171/EMSS/26}.
+\bibitem{Me25} M.~Meyer, \emph{Measuring the convexity of compact sumsets with the Schneider non-convexity index},
+J. Inequal. Appl. \textbf{2025} (2025), Paper No.~103, \url{https://doi.org/10.1186/s13660-025-03356-w}.
+\bibitem{MeDF} M.~Meyer, \emph{The Dyn--Farkhi conjecture and the convex hull of a sumset in two dimensions},
+Proc. Amer. Math. Soc. \textbf{153} (2025), no.~11, 4889--4901, \url{https://doi.org/10.1090/proc/17313}, \arxiv{2407.07033}.
+\bibitem{SchBook} R.~Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, expanded edition, Encyclopedia of
+Mathematics and its Applications~151, Cambridge University Press, Cambridge, 2014.
+\bibitem{Starr} R.~M.~Starr, \emph{Quasi-equilibria in markets with non-convex preferences}, Econometrica \textbf{37}
+(1969), 25--38, \url{https://doi.org/10.2307/1909201}.
+\bibitem{vH} P.~van Hintum, \emph{The sharp threshold for Hausdorff convexification under Minkowski addition}, preprint,
+2026, \arxiv{2606.10815}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

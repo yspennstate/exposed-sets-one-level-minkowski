@@ -1,0 +1,10 @@
+box, eps=1: threshold 1 (A+K convex, A+(1-1e-6)K not), R0=1, R1=1
+box, eps=1/2: threshold 1 (A+K convex, A+(1-1e-6)K not), R0=1/2, R1=1
+box, eps=1/10: threshold 1 (A+K convex, A+(1-1e-6)K not), R0=1/10, R1=1
+box, eps=1/1000: threshold 1 (A+K convex, A+(1-1e-6)K not), R0=1/1000, R1=1
+triangle, e=1/3: threshold 4/3 (convex at 1+e, not just below), R0<=3e=1, R1=1, M=1/2, (m+1)n!M=3
+triangle, e=1/5: threshold 6/5 (convex at 1+e, not just below), R0<=3e=3/5, R1=1, M=1/2, (m+1)n!M=3
+triangle, e=1/100: threshold 101/100 (convex at 1+e, not just below), R0<=3e=3/100, R1=1, M=1/2, (m+1)n!M=3
+tilt, a_-=1, a_+=2: b=1/16, arc maxima tie and exceed |b|t^2; straight tilt does not tie
+tilt, a_-=3, a_+=1/2: b=-5/24, arc maxima tie and exceed |b|t^2; straight tilt does not tie
+all checks passed
