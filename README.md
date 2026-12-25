@@ -1,5 +1,7 @@
 # One level of exposed sets decides finite convexification
 
+Zenodo: [doi:10.5281/zenodo.24593317](https://doi.org/10.5281/zenodo.24593317) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 M. Meyer (Finite convexification by Minkowski summation, arXiv:2610.26744) characterized when A + λK is convex for
