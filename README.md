@@ -13,7 +13,7 @@ that the symmetric formula fails in general.
 
 ## Contents
 
-- `paper/main.tex`, `paper/main.pdf`: the paper (amsart, compiled with pdflatex).
+- `paper/main.tex`, [`paper/main.pdf`](paper/main.pdf) ([Zenodo version](https://doi.org/10.5281/zenodo.24593318)): the paper (amsart, compiled with pdflatex).
 - `code/check_examples.py`: checks, in exact rational arithmetic, the convexity thresholds and the values or bounds of
   R_0 in Examples 5.1 and 5.2 and the tie in Remark 5.3. Standard library only: `python3 code/check_examples.py`.
 - `check_output.txt`: the output of that run.
